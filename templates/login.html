@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login</title>
+
+    <style>
+        :root {
+            --navy: #000033;
+            --beige: #F5F5DC;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #000033, #001a66);
+            color: var(--beige);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        /* SAME ANIMATION */
+        @keyframes fadeSlide {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* SAME CARD STYLE */
+        .card {
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 20px;
+            padding: 30px;
+            width: 300px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+            animation: fadeSlide 0.8s ease;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border: none;
+            text-align: center;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: var(--beige);
+            color: var(--navy);
+            border: none;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(255,255,255,0.3);
+        }
+
+        .google-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            padding: 12px;
+            margin-top: 10px;
+            border-radius: 10px;
+            background: #ffffff;
+            color: #202124;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .google-btn svg {
+            width: 18px;
+            height: 18px;
+            display: block;
+        }
+
+        .google-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(255,255,255,0.3);
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            margin-top: 14px;
+            color: rgba(245, 245, 220, 0.9);
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: rgba(245, 245, 220, 0.35);
+        }
+
+        .divider span {
+            padding: 0 10px;
+        }
+
+        .error {
+            background: rgba(255, 77, 77, 0.15);
+            border: 1px solid rgba(255, 77, 77, 0.35);
+            color: #ffd6d6;
+            font-size: 0.9rem;
+            border-radius: 8px;
+            padding: 10px;
+            margin-bottom: 10px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<form method="POST" class="card">
+    <h2>LOGIN</h2>
+
+    {% if error %}
+    <div class="error">{{ error }}</div>
+    {% endif %}
+
+    <input type="text" name="username" placeholder="Username" required>
+    <input type="password" name="password" placeholder="Password" required>
+
+    <button type="submit">Login</button>
+    {% if google_login_enabled %}
+    <div class="divider"><span>OR</span></div>
+    <a href="/login/google" class="google-btn">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#EA4335" d="M12 10.2v3.9h5.4c-.2 1.3-1.5 3.9-5.4 3.9-3.2 0-5.9-2.7-5.9-6s2.7-6 5.9-6c1.8 0 3 .8 3.7 1.4l2.5-2.4C16.8 3.7 14.6 3 12 3 7 3 3 7 3 12s4 9 9 9c5.2 0 8.6-3.6 8.6-8.8 0-.6-.1-1.1-.2-1.6H12z"/>
+            <path fill="#34A853" d="M3 7.7l3.2 2.3C7 8.1 9.3 6 12 6c1.8 0 3 .8 3.7 1.4l2.5-2.4C16.8 3.7 14.6 3 12 3 8 3 4.6 5.3 3 7.7z"/>
+            <path fill="#4A90E2" d="M12 21c2.5 0 4.6-.8 6.1-2.3l-2.8-2.3c-.8.6-1.9 1-3.3 1-3.8 0-5.3-2.6-5.6-3.9L3.1 16C4.7 18.7 8 21 12 21z"/>
+            <path fill="#FBBC05" d="M3 7.7C2.4 8.9 2 10.4 2 12s.4 3.1 1.1 4.3l3.3-2.5c-.1-.4-.2-.8-.2-1.2s.1-.8.2-1.2L3 7.7z"/>
+        </svg>
+        <span>Sign in with Google</span>
+    </a>
+    {% endif %}
+</form>
+
+</body>
+</html>

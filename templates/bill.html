@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Invoice</title>
+
+<style>
+body {
+    font-family: 'Segoe UI';
+    background:white;
+    color:black;
+    padding:30px;
+}
+
+h2 { text-align:center; }
+
+table {
+    width:100%;
+    border-collapse:collapse;
+    margin-top:20px;
+}
+
+th, td {
+    border:1px solid black;
+    padding:10px;
+    text-align:center;
+}
+
+.total {
+    margin-top:20px;
+    text-align:right;
+    font-size:18px;
+}
+
+button {
+    margin-top:20px;
+    padding:10px 15px;
+}
+</style>
+
+<script>
+window.onload = function() {
+    window.print();  // ✅ AUTO PRINT
+}
+</script>
+
+</head>
+
+<body>
+
+<h2>Restaurant Invoice</h2>
+
+<p><strong>Order ID:</strong> {{order[0]}}</p>
+<p><strong>Table:</strong> {{order[1]}}</p>
+<p><strong>Time:</strong> {{order[4]}}</p>
+
+<table>
+<tr>
+    <th>Item</th>
+    <th>Qty</th>
+    <th>Price</th>
+    <th>Total</th>
+</tr>
+
+{% for i in items %}
+<tr>
+    <td>{{i[0]}}</td>
+    <td>{{i[1]}}</td>
+    <td>{{i[2]}}</td>
+    <td>{{i[1] * i[2]}}</td>
+</tr>
+{% endfor %}
+</table>
+
+<div class="total">
+<p>Subtotal: ₹{{subtotal}}</p>
+<p>GST (5%): ₹{{gst}}</p>
+<p><strong>Final: ₹{{total}}</strong></p>
+</div>
+
+<a href="/pay/{{order[0]}}">
+    <button>Mark as Paid</button>
+</a>
+
+</body>
+</html>

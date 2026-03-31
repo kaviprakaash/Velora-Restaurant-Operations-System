@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        :root { --navy: #000033; --beige: #F5F5DC; }
+        body { background-color: var(--navy); color: var(--beige); font-family: sans-serif; padding-bottom: 50px; }
+        .solid-beige { color: var(--beige); font-weight: 800; text-transform: uppercase; }
+        .management-box { border: 5px solid var(--beige); padding: 30px; margin: 20px; }
+        input { background: transparent; border: 2px solid var(--beige); color: var(--beige); padding: 10px; margin-bottom: 10px; width: 100%; }
+        button { background: var(--beige); color: var(--navy); border: none; padding: 10px 20px; font-weight: 900; text-transform: uppercase; width: 100%; }
+        .edge-line { width: 100vw; height: 6px; background-color: var(--beige); margin: 20px 0; }
+    </style>
+</head>
+<body>
+    <div style="text-align:center; padding-top:40px;">
+        <h1 class="solid-beige" style="font-size: 3rem;">Stock Inventory</h1>
+        <div class="edge-line"></div>
+    </div>
+    <div class="management-box">
+        <h2 class="solid-beige">Update Stock</h2>
+        <form method="POST" action="/add_stock">
+            <input type="text" name="item_name" placeholder="ITEM NAME" required>
+            <input type="number" step="0.1" name="quantity" placeholder="QUANTITY TO ADD" required>
+            <button>Update Stock</button>
+        </form>
+    </div>
+    <div class="management-box">
+        <h2 class="solid-beige">Current Inventory</h2>
+        {% for s in stock %}
+        <p class="solid-beige" style="text-transform:none;">{{s[1]}}: {{s[2]}} Units</p>
+        {% endfor %}
+    </div>
+</body>
+</html>

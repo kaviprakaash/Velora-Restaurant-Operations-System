@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Order History</title>
+
+<style>
+:root { --navy:#000033; --beige:#F5F5DC; }
+
+body {
+    font-family:'Segoe UI';
+    background:linear-gradient(135deg,#000033,#001a66);
+    color:var(--beige);
+}
+
+.container { width:90%; margin:auto; }
+
+.card {
+    background:rgba(255,255,255,0.05);
+    backdrop-filter:blur(15px);
+    border-radius:20px;
+    padding:20px;
+    margin-bottom:20px;
+}
+
+h1 { text-align:center; padding:20px; }
+</style>
+</head>
+
+<body>
+
+<h1>ORDER HISTORY</h1>
+
+<div class="container">
+
+{% for h in history %}
+<div class="card">
+    <p><b>Order ID:</b> {{h['order'][0]}}</p>
+    <p><b>Table:</b> {{h['order'][1]}}</p>
+    <p><b>Status:</b> {{h['order'][3]}}</p>
+    <p><b>Time:</b> {{h['order'][4]}}</p>
+
+    <hr>
+
+    {% for i in h['items'] %}
+    <p>{{i[0]}} × {{i[1]}}</p>
+    {% endfor %}
+
+</div>
+{% endfor %}
+
+</div>
+
+</body>
+</html>

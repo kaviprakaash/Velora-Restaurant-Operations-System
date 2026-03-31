@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        :root { --navy: #000033; --beige: #F5F5DC; }
+        body { background-color: var(--navy); color: var(--beige); font-family: sans-serif; text-align: center; }
+        .header-container { padding-top: 50px; }
+        .edge-line { width: 100vw; height: 6px; background-color: var(--beige); margin: 20px 0; }
+        .menu-list { border: 5px solid var(--beige); display: inline-block; padding: 30px; margin-top: 20px; min-width: 400px; }
+    </style>
+</head>
+<body>
+    <div class="header-container">
+        <h1 style="color:var(--beige); font-weight:800; text-transform:uppercase; font-size:3.5rem;">Our Menu</h1>
+        <div class="edge-line"></div>
+    </div>
+    <div class="menu-list">
+        {% for item in items %}
+        <div style="display:flex; justify-content:space-between; font-size:1.5rem; margin-bottom:15px; border-bottom:1px solid rgba(245,245,220,0.2);">
+            <span style="font-weight:bold;">{{item[1]}}</span>
+            <span>₹{{item[2]}}</span>
+        </div>
+        {% endfor %}
+    </div>
+</body>
+</html>

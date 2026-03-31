@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        :root { --navy:#000033; --beige:#F5F5DC; }
+        body { background:var(--navy); color:var(--beige); text-align:center; font-family:sans-serif; }
+        table { width:80%; margin:auto; border-collapse:collapse; }
+        th, td { border:1px solid var(--beige); padding:10px; }
+    </style>
+</head>
+<body>
+
+<h1>ITEM SALES</h1>
+
+<table>
+<tr>
+    <th>Item</th>
+    <th>Quantity Sold</th>
+    <th>Total Revenue</th>
+</tr>
+
+{% for d in data %}
+<tr>
+    <td>{{d[0]}}</td>
+    <td>{{d[1]}}</td>
+    <td>₹{{d[2]}}</td>
+</tr>
+{% endfor %}
+
+</table>
+
+<a href="/admin_dashboard">BACK</a>
+
+</body>
+</html>

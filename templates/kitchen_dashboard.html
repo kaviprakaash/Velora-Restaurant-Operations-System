@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Kitchen Dashboard</title>
+
+    <style>
+        :root { --navy:#000033; --beige:#F5F5DC; }
+
+        * { margin:0; padding:0; box-sizing:border-box; }
+
+        body {
+            font-family:'Segoe UI';
+            background:linear-gradient(135deg,#000033,#001a66);
+            color:var(--beige);
+        }
+
+        @keyframes fadeSlide {
+            from {opacity:0; transform:translateY(30px);}
+            to {opacity:1; transform:translateY(0);}
+        }
+
+        h1 {
+            text-align:center;
+            padding:25px;
+            animation:fadeSlide 0.8s ease;
+        }
+
+        .container { width:90%; margin:auto; }
+
+        .card {
+            background:rgba(255,255,255,0.05);
+            backdrop-filter:blur(15px);
+            border:1px solid rgba(255,255,255,0.2);
+            border-radius:20px;
+            padding:20px;
+            margin-bottom:25px;
+            animation:fadeSlide 0.8s ease;
+        }
+
+        button {
+            width:100%;
+            padding:10px;
+            margin-top:10px;
+            background:var(--beige);
+            color:var(--navy);
+            border:none;
+            border-radius:10px;
+            cursor:pointer;
+        }
+
+        a { color:var(--beige); text-decoration:none; }
+
+        .logout {
+            text-align:center;
+            margin:20px;
+        }
+    </style>
+    {% if refresh_seconds %}
+    <meta http-equiv="refresh" content="{{ refresh_seconds }}">
+    {% endif %}
+</head>
+
+<body>
+
+<h1>KITCHEN DASHBOARD</h1>
+
+<div class="container">
+
+    {% for o in orders %}
+    <div class="card">
+
+        <p><strong>Order #{{ o.order[0] }}</strong></p>
+        <p>Table {{ o.order[1] }}</p>
+        <p>Status: {{ o.order[3] }}</p>
+
+        <hr style="margin:10px 0;">
+
+        <!-- ✅ FIX: use o['items'] instead of o.items -->
+        {% for i in o['items'] %}
+            <p>{{ i[0] }} x {{ i[1] }}</p>
+        {% endfor %}
+
+        {% if o.order[3]=='Pending' %}
+            <a href="/update_status/{{o.order[0]}}/Preparing">
+                <button>Start Cooking</button>
+            </a>
+        {% elif o.order[3]=='Preparing' %}
+            <a href="/update_status/{{o.order[0]}}/Ready">
+                <button>Mark Ready</button>
+            </a>
+        {% endif %}
+
+    </div>
+    {% endfor %}
+
+</div>
+
+<div class="logout">
+    <a href="/logout">Logout</a>
+</div>
+
+</body>
+</html>
